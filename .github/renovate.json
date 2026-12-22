@@ -1,18 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>MudBlazor/Workflows//renovate/maintenance",
+    "github>MudBlazor/Workflows//renovate/tests"
   ],
   "labels": [
     "dependencies"
   ],
   "commitMessagePrefix": "Build: ",
   "packageRules": [
-    {
-      "description": "Patch updates merge once CI passes; the playground only deploys when MudBlazor tags a release",
-      "matchUpdateTypes": ["patch"],
-      "automerge": true
-    },
     {
       "description": "Group the Azure SDK packages together",
       "matchManagers": ["nuget"],
@@ -26,12 +23,6 @@
       "groupName": "ASP.NET Core and System"
     },
     {
-      "description": "Test packages move together so the runner and adapter stay compatible",
-      "matchManagers": ["nuget"],
-      "matchPackageNames": ["NUnit*", "Microsoft.NET.Test.Sdk"],
-      "groupName": "Test packages"
-    },
-    {
       "description": "The Roslyn/Razor compiler toolchain powers in-browser compilation and its pinned prerelease versions must move in lockstep (see #190); require dependency dashboard approval",
       "matchManagers": ["nuget"],
       "matchPackageNames": [
@@ -43,21 +34,9 @@
       "automerge": false
     },
     {
-      "description": "Framework-versioned packages track the TFM in Directory.Build.props; majors belong to a TFM upgrade, so require dependency dashboard approval",
-      "matchManagers": ["nuget"],
-      "matchPackageNames": ["Microsoft.AspNetCore.*", "System.*"],
-      "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
-    },
-    {
       "description": "MudBlazor floats at * so the playground always runs the latest release; nothing for Renovate to manage",
       "matchPackageNames": ["MudBlazor"],
       "enabled": false
-    },
-    {
-      "description": "Group GitHub Actions updates into a single PR",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions"
     }
   ]
 }
