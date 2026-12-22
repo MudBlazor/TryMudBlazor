@@ -34,6 +34,13 @@
       "automerge": false
     },
     {
+      "description": "Framework-versioned packages track the TFM in Directory.Build.props; majors belong to a TFM upgrade, so require dependency dashboard approval",
+      "matchManagers": ["nuget"],
+      "matchPackageNames": ["Microsoft.AspNetCore.*", "System.*"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "MudBlazor floats at * so the playground always runs the latest release; nothing for Renovate to manage",
       "matchPackageNames": ["MudBlazor"],
       "enabled": false
