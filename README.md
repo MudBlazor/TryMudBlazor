@@ -8,6 +8,12 @@
 TryMudBlazor is a playground for trying out [MudBlazor](https://mudblazor.com) components entirely in the browser.  
 It is based on Blazor WASM - the [WebAssembly](https://webassembly.org) hosting model of [Blazor](https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor).
 
+## Deployments
+
+Use [deploy-trymudblazor](https://github.com/MudBlazor/MudBlazor/actions/workflows/deploy-trymudblazor.yml) in the main MudBlazor repository to redeploy or roll back production. Leave `version` blank for the latest stable release, or enter an exact version (e.g. `9.17.0`).
+
+Local builds use the latest stable MudBlazor package by default; pass `-p:MudBlazorVersion=9.17.0` to pin a specific release.
+
 ## Authors and Contributors
 Adaptation for MudBlazor and general web interface overhaul:
 - [Meinrad Recheis](https://github.com/henon)
