@@ -6,7 +6,7 @@
     "github>MudBlazor/Workflows//renovate/tests"
   ],
   "labels": [
-    "dependencies"
+    "dependency"
   ],
   "commitMessagePrefix": "Build: ",
   "packageRules": [
